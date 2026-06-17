@@ -12,6 +12,12 @@ export const TOOL_CONDITIONS = ['全新', '九成新', '良好', '有使用痕�
 
 export const TOOL_STATUSES = ['可借用', '已借出', '维护中'];
 
+export const INCIDENT_TYPES = ['损坏', '配件丢失', '其他异常'];
+
+export const INCIDENT_STATUSES = ['待协商', '协商中', '已归档'];
+
+export const RESOLUTION_TYPES = ['无需赔偿', '部分赔偿', '等价替换'];
+
 export const INITIAL_TOOLS = [
   {
     id: 'tool-drill',
@@ -33,6 +39,20 @@ export const INITIAL_TOOLS = [
       { id: 'or-1', rating: 5, text: '电钻很稳，钻墙效率高。', reviewer: '李女士', createdAt: '2026-05-12' },
       { id: 'or-2', rating: 4, text: '配件齐全，借还方便。', reviewer: '陈先生', createdAt: '2026-05-30' }
     ],
+    incidents: [
+      {
+        id: 'inc-1',
+        type: '配件丢失',
+        reporter: '李女士',
+        reporterRole: 'borrower',
+        description: '归还时发现钻头套装缺少6mm钻头一个',
+        resolution: '部分赔偿',
+        resolutionDetail: '赔偿20元',
+        status: '已归档',
+        createdAt: '2026-04-20T10:30:00.000Z',
+        resolvedAt: '2026-04-21T15:00:00.000Z'
+      }
+    ],
     createdAt: '2026-05-01T09:00:00.000Z'
   },
   {
@@ -53,6 +73,7 @@ export const INITIAL_TOOLS = [
       { id: 'or-3', rating: 5, text: '梯子很稳，搬运也方便。', reviewer: '周阿姨', createdAt: '2026-04-20' },
       { id: 'or-4', rating: 5, text: '邻里共享很省心。', reviewer: '刘先生', createdAt: '2026-05-06' }
     ],
+    incidents: [],
     createdAt: '2026-04-10T14:30:00.000Z'
   },
   {
@@ -71,6 +92,20 @@ export const INITIAL_TOOLS = [
     borrowerReviews: [],
     ownerReviews: [
       { id: 'or-5', rating: 4, text: '画面清楚，适合家庭观影。', reviewer: '孙先生', createdAt: '2026-05-25' }
+    ],
+    incidents: [
+      {
+        id: 'inc-2',
+        type: '损坏',
+        reporter: '林晨',
+        reporterRole: 'owner',
+        description: '镜头表面有轻微划痕，可能影响投影效果',
+        resolution: '无需赔偿',
+        resolutionDetail: '划痕不影响正常使用，不予追究',
+        status: '已归档',
+        createdAt: '2026-05-10T20:00:00.000Z',
+        resolvedAt: '2026-05-11T09:30:00.000Z'
+      }
     ],
     createdAt: '2026-05-15T19:20:00.000Z'
   }

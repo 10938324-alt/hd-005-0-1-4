@@ -3,6 +3,8 @@ import { computed } from 'vue';
 import { TOOL_STATUSES } from '../constants/toolOptions';
 import { averageRating, favorableRate } from '../utils/ratings';
 import ReviewForm from './ReviewForm.vue';
+import IncidentReportForm from './IncidentReportForm.vue';
+import IncidentRecordList from './IncidentRecordList.vue';
 
 const props = defineProps({
   tool: {
@@ -11,13 +13,27 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(['status-change', 'review']);
+const emit = defineEmits(['status-change', 'review', 'create-incident', 'update-incident-status', 'resolve-incident']);
 
 const ownerAverage = computed(() => (props.tool ? averageRating(props.tool.ownerReviews) : 0));
 const ownerGoodRate = computed(() => (props.tool ? favorableRate(props.tool.ownerReviews) : 0));
 
+const incidents = computed(() => (props.tool ? props.tool.incidents || [] : []));
+
 function submitReview(target, review) {
   emit('review', target, review);
+}
+
+function handleCreateIncident(incident) {
+  emit('create-incident', incident);
+}
+
+function handleUpdateIncidentStatus(incidentId, status) {
+  emit('update-incident-status', incidentId, status);
+}
+
+function handleResolveIncident(incidentId, resolution, resolutionDetail) {
+  emit('resolve-incident', incidentId, resolution, resolutionDetail);
 }
 </script>
 
@@ -98,6 +114,15 @@ function submitReview(target, review) {
           <small>{{ review.reviewer }} · {{ review.createdAt }}</small>
         </article>
         <p v-if="!tool.borrowerReviews.length" class="muted">暂无借用者评价</p>
+      </div>
+
+      <div class="incidents-block">
+        <IncidentReportForm @submit="handleCreateIncident" />
+        <IncidentRecordList
+          :incidents="incidents"
+          @update-status="handleUpdateIncidentStatus"
+          @resolve="handleResolveIncident"
+        />
       </div>
     </template>
     <div v-else class="empty-state">请选择一个工具查看详情</div>

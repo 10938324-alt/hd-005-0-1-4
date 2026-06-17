@@ -83,10 +83,56 @@ export function useToolBoard() {
       shareCount: 0,
       borrowerReviews: [],
       ownerReviews: [],
+      incidents: [],
       createdAt: new Date().toISOString()
     };
     tools.value = [tool, ...tools.value];
     selectedToolId.value = tool.id;
+  }
+
+  function createIncident(toolId, incident) {
+    const tool = tools.value.find((item) => item.id === toolId);
+    if (!tool) return;
+
+    if (!tool.incidents) {
+      tool.incidents = [];
+    }
+
+    tool.incidents.unshift({
+      id: createId('inc'),
+      type: incident.type,
+      reporter: incident.reporter.trim() || '社区居民',
+      reporterRole: incident.reporterRole,
+      description: incident.description.trim(),
+      resolution: '',
+      resolutionDetail: '',
+      status: '待协商',
+      createdAt: new Date().toISOString(),
+      resolvedAt: ''
+    });
+  }
+
+  function updateIncidentStatus(toolId, incidentId, status) {
+    const tool = tools.value.find((item) => item.id === toolId);
+    if (!tool) return;
+
+    const incident = tool.incidents.find((item) => item.id === incidentId);
+    if (incident) {
+      incident.status = status;
+    }
+  }
+
+  function resolveIncident(toolId, incidentId, resolution, resolutionDetail) {
+    const tool = tools.value.find((item) => item.id === toolId);
+    if (!tool) return;
+
+    const incident = tool.incidents.find((item) => item.id === incidentId);
+    if (incident) {
+      incident.resolution = resolution;
+      incident.resolutionDetail = resolutionDetail.trim();
+      incident.status = '已归档';
+      incident.resolvedAt = new Date().toISOString();
+    }
   }
 
   function updateStatus(toolId, status) {
@@ -133,6 +179,9 @@ export function useToolBoard() {
     addTool,
     updateStatus,
     addReview,
+    createIncident,
+    updateIncidentStatus,
+    resolveIncident,
     clearFilters,
     restoreDemoData
   };

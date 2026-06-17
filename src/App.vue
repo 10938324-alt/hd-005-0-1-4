@@ -16,6 +16,9 @@ const {
   addTool,
   updateStatus,
   addReview,
+  createIncident,
+  updateIncidentStatus,
+  resolveIncident,
   clearFilters,
   restoreDemoData
 } = useToolBoard();
@@ -23,6 +26,21 @@ const {
 function handleReview(target, review) {
   if (!selectedTool.value) return;
   addReview(selectedTool.value.id, target, review);
+}
+
+function handleCreateIncident(incident) {
+  if (!selectedTool.value) return;
+  createIncident(selectedTool.value.id, incident);
+}
+
+function handleUpdateIncidentStatus(incidentId, status) {
+  if (!selectedTool.value) return;
+  updateIncidentStatus(selectedTool.value.id, incidentId, status);
+}
+
+function handleResolveIncident(incidentId, resolution, resolutionDetail) {
+  if (!selectedTool.value) return;
+  resolveIncident(selectedTool.value.id, incidentId, resolution, resolutionDetail);
 }
 </script>
 
@@ -70,6 +88,9 @@ function handleReview(target, review) {
         :tool="selectedTool"
         @status-change="updateStatus(selectedTool.id, $event)"
         @review="handleReview"
+        @create-incident="handleCreateIncident"
+        @update-incident-status="handleUpdateIncidentStatus"
+        @resolve-incident="handleResolveIncident"
       />
     </section>
   </main>
