@@ -104,6 +104,7 @@ export function useToolBoard() {
       reporter: incident.reporter.trim() || '社区居民',
       reporterRole: incident.reporterRole,
       description: incident.description.trim(),
+      note: incident.note ? incident.note.trim() : '',
       resolution: '',
       resolutionDetail: '',
       status: '待协商',

@@ -10,7 +10,8 @@ const form = reactive({
   type: INCIDENT_TYPES[0],
   reporter: '',
   reporterRole: 'borrower',
-  description: ''
+  description: '',
+  note: ''
 });
 
 function openForm() {
@@ -27,6 +28,7 @@ function resetForm() {
   form.reporter = '';
   form.reporterRole = 'borrower';
   form.description = '';
+  form.note = '';
 }
 
 function submitIncident() {
@@ -99,6 +101,7 @@ function submitIncident() {
             <label>
               问题说明（可选）
               <textarea
+                v-model="form.note"
                 rows="2"
                 placeholder="可补充上传图片链接、相关说明等..."
               ></textarea>
