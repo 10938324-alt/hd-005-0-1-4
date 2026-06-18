@@ -84,6 +84,11 @@ function handleStatusChange(incidentId, status) {
 
       <p class="incident-description">{{ incident.description }}</p>
 
+      <div v-if="incident.note" class="incident-note">
+        <div class="incident-note-label">问题说明</div>
+        <p class="incident-note-text">{{ incident.note }}</p>
+      </div>
+
       <div class="incident-meta">
         <span>报告人：{{ incident.reporter }}（{{ getReporterRoleText(incident.reporterRole) }}）</span>
         <span>报告时间：{{ formatDate(incident.createdAt) }}</span>

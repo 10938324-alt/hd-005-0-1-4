@@ -46,6 +46,7 @@ export const INITIAL_TOOLS = [
         reporter: '李女士',
         reporterRole: 'borrower',
         description: '归还时发现钻头套装缺少6mm钻头一个',
+        note: '借用前已确认全套配件齐全，钻头可能在使用过程中不慎遗失在工地。已仔细搜索借用现场未找到。',
         resolution: '部分赔偿',
         resolutionDetail: '赔偿20元',
         status: '已归档',
